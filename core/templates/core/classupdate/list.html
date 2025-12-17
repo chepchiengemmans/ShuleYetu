@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block title %}Class Updates{% endblock %}
+{% block content %}
+<h2>Class Updates</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Class Name</th>
+            <th>Subject</th>
+            <th>Teacher</th>
+            <th>Message</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for update in object_list %}
+        <tr>
+            <td>{{ update.class_name }}</td>
+            <td>{{ update.subject }}</td>
+            <td>{{ update.teacher }}</td>
+            <td>{{ update.message|truncatechars:40 }}</td>
+            <td>{{ update.created_at }}</td>
+            <td>
+                <a href="{% url 'classupdate_edit' update.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'classupdate_delete' update.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'classupdate_add' %}" class="btn btn-success">Add Class Update</a>
+{% endblock %}

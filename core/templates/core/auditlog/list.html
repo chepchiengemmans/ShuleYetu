@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block title %}Audit Logs{% endblock %}
+{% block content %}
+<h2>Audit Logs</h2>
+<a href="?export=1" class="btn btn-info mb-2">Export CSV</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Action</th>
+            <th>Model</th>
+            <th>Timestamp</th>
+            <th>IP Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in object_list %}
+        <tr>
+            <td>{{ log.user }}</td>
+            <td>{{ log.action }}</td>
+            <td>{{ log.model_name }}</td>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.ip_address }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

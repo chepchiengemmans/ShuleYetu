@@ -1,0 +1,89 @@
+{% extends 'core/base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h2>Notifications</h2>
+
+<div class="mb-3">
+    <button class="btn btn-outline-primary" type="button" id="show-unread-btn" data-bs-toggle="collapse" data-bs-target="#unreadDropdown" aria-expanded="false" aria-controls="unreadDropdown">
+        Show Unread Notifications
+    </button>
+    <div class="collapse mt-2" id="unreadDropdown">
+        <ul class="list-group" id="unread-list">
+            <!-- Unread notifications will be loaded here -->
+        </ul>
+    </div>
+</div>
+
+<table class="table table-striped">
+        <thead>
+                <tr>
+                        <th>User</th>
+                        <th>Message</th>
+                        <th>Read</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                </tr>
+        </thead>
+        <tbody>
+                {% for notification in object_list %}
+                <tr>
+                        <td>{{ notification.user }}</td>
+                        <td>{{ notification.message|truncatechars:40 }}</td>
+                        <td>{{ notification.is_read }}</td>
+                        <td>{{ notification.created_at }}</td>
+                        <td>
+                                <a href="{% url 'notification_edit' notification.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="{% url 'notification_delete' notification.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                </tr>
+                {% endfor %}
+        </tbody>
+</table>
+<a href="{% url 'notification_add' %}" class="btn btn-success">Add Notification</a>
+
+<script>
+function loadUnreadNotifications() {
+    fetch('/notifications/unread/')
+        .then(response => response.json())
+        .then(data => {
+            const unreadList = document.getElementById('unread-list');
+            unreadList.innerHTML = '';
+            if (data.unread.length === 0) {
+                unreadList.innerHTML = '<li class="list-group-item">No unread notifications.</li>';
+            } else {
+                data.unread.forEach(function(n) {
+                    const li = document.createElement('li');
+                    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    li.innerHTML = `
+                        <span>${n.message} <small class="text-muted">${n.created_at}</small></span>
+                        <button class="btn btn-sm btn-success mark-read-btn" data-id="${n.id}">Mark as read</button>
+                    `;
+                    unreadList.appendChild(li);
+                });
+            }
+        });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('show-unread-btn').addEventListener('click', loadUnreadNotifications);
+    document.getElementById('unread-list').addEventListener('click', function(e) {
+        if (e.target.classList.contains('mark-read-btn')) {
+            const notifId = e.target.getAttribute('data-id');
+            fetch(`/notifications/mark-read/${notifId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    loadUnreadNotifications();
+                    if (window.pollNotifications) pollNotifications();
+                }
+            });
+        }
+    });
+});
+</script>
+{% endblock %}

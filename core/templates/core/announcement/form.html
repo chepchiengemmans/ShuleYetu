@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+{% block title %}Announcement Form{% endblock %}
+{% block content %}
+<section class="d-flex align-items-center justify-content-center" style="min-height:80vh;background:var(--background-color);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+                <div class="card border-0 shadow-lg rounded-4 p-4" style="background:var(--surface-color);">
+                    <div class="card-body">
+                        <h2 class="mb-4 text-center fw-bold" style="color:var(--heading-color);font-family:var(--heading-font);letter-spacing:1px;">{% if object %}Edit{% else %}Add{% endif %} Announcement</h2>
+                        <form method="post">
+                            {% csrf_token %}
+                                                        <div class="row g-3">
+                                                            <div class="col-md-6">
+                                                                <div class="mb-3">
+                                                                    <label for="id_title" class="form-label fw-semibold" style="color:var(--heading-color);font-family:var(--heading-font);">Title</label>
+                                                                    <input type="text" name="title" class="form-control" id="id_title" value="{{ form.title.value|default_if_none:'' }}" placeholder="Title">
+                                                                    {% for error in form.title.errors %}
+                                                                        <div class="text-danger small">{{ error }}</div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="mb-3">
+                                                                    <label for="id_audience" class="form-label fw-semibold" style="color:var(--heading-color);font-family:var(--heading-font);">Audience</label>
+                                                                    <select name="audience" class="form-select" id="id_audience">
+                                                                        {% for value, label in form.audience.field.choices %}
+                                                                            <option value="{{ value }}" {% if form.audience.value == value %}selected{% endif %}>{{ label }}</option>
+                                                                        {% endfor %}
+                                                                    </select>
+                                                                    {% for error in form.audience.errors %}
+                                                                        <div class="text-danger small">{{ error }}</div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-12">
+                                                                <div class="mb-3">
+                                                                    <label for="id_content" class="form-label fw-semibold" style="color:var(--heading-color);font-family:var(--heading-font);">Content</label>
+                                                                    <textarea name="content" class="form-control" id="id_content" rows="5" placeholder="Content">{{ form.content.value|default_if_none:'' }}</textarea>
+                                                                    {% for error in form.content.errors %}
+                                                                        <div class="text-danger small">{{ error }}</div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="mb-3">
+                                                                    <label for="id_school" class="form-label fw-semibold" style="color:var(--heading-color);font-family:var(--heading-font);">School</label>
+                                                                    <select name="school" class="form-select" id="id_school">
+                                                                        {% for value, label in form.school.field.choices %}
+                                                                            <option value="{{ value }}" {% if form.school.value == value %}selected{% endif %}>{{ label }}</option>
+                                                                        {% endfor %}
+                                                                    </select>
+                                                                    {% for error in form.school.errors %}
+                                                                        <div class="text-danger small">{{ error }}</div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 d-flex align-items-center">
+                                                                <div class="form-check mt-3">
+                                                                      <input type="checkbox" name="is_published" class="form-check-input" id="id_is_published" {% if form.is_published.value %}checked{% endif %}>
+                                                                    <label for="id_is_published" class="form-check-label ms-2">Published</label>
+                                                                    {% for error in form.is_published.errors %}
+                                                                        <div class="text-danger small">{{ error }}</div>
+                                                                    {% endfor %}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button type="submit" class="btn btn-primary px-4">Save</button>
+                                <a href="{% url 'announcement_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

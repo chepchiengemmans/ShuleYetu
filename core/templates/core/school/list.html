@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block title %}Schools{% endblock %}
+{% block content %}
+<h2>Schools</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Contact Email</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for school in object_list %}
+        <tr>
+            <td>{{ school.name }}</td>
+            <td>{{ school.location }}</td>
+            <td>{{ school.contact_email }}</td>
+            <td>{{ school.is_active }}</td>
+            <td>
+                <a href="{% url 'school_edit' school.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'school_delete' school.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </tbody>
+</table>
+<a href="{% url 'school_add' %}" class="btn btn-success">Add School</a>
+{% endblock %}

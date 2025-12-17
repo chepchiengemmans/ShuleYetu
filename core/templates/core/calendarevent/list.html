@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block title %}School Calendar Events{% endblock %}
+{% block content %}
+<h2>School Calendar Events</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in object_list %}
+        <tr>
+            <td>{{ event.title }}</td>
+            <td>{{ event.description|truncatechars:40 }}</td>
+            <td>{{ event.start_date }}</td>
+            <td>{{ event.end_date }}</td>
+            <td>
+                <a href="{% url 'calendarevent_edit' event.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'calendarevent_delete' event.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'calendarevent_add' %}" class="btn btn-success">Add Event</a>
+{% endblock %}

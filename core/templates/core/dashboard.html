@@ -1,0 +1,96 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center justify-content-center" style="min-height:90vh; background: url('{% static 'Learner/assets/img/education/courses-13.webp' %}') center center/cover no-repeat;">
+  <div class="container text-center text-white py-5">
+    <h1 class="display-3 fw-bold mb-3" style="color:#3d206b;">Welcome to ShuleYetu</h1>
+    <p class="lead mb-4 fs-4" style="color:#3d206b;">Your unified platform for multi-school communication, announcements, events, and more.</p>
+    {% if not user.is_authenticated %}
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-5">Login</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container">
+  <div class="row mt-4 g-3">
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Schools</h5>
+          <p class="card-text">Manage all schools in your network.</p>
+          <a href="{% url 'school_list' %}" class="btn btn-outline-primary">View Schools</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Users</h5>
+          <p class="card-text">View and manage users and roles.</p>
+          <a href="{% url 'user_list' %}" class="btn btn-outline-primary">View Users</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Announcements</h5>
+          <p class="card-text">Post and view important announcements.</p>
+          <a href="{% url 'announcement_list' %}" class="btn btn-outline-primary">View Announcements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3 g-3">
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Class Updates</h5>
+          <p class="card-text">Share updates for classes and groups.</p>
+          <a href="{% url 'classupdate_list' %}" class="btn btn-outline-primary">View Class Updates</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Calendar Events</h5>
+          <p class="card-text">See upcoming school events and activities.</p>
+          <a href="{% url 'calendarevent_list' %}" class="btn btn-outline-primary">View Events</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Fee Reminders</h5>
+          <p class="card-text">Track and send school fee reminders.</p>
+          <a href="{% url 'feereminder_list' %}" class="btn btn-outline-primary">View Fee Reminders</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3 g-3">
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Notifications</h5>
+          <p class="card-text">Check your latest notifications.</p>
+          <a href="{% url 'notification_list' %}" class="btn btn-outline-primary">View Notifications</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h5 class="card-title">Audit Logs</h5>
+          <p class="card-text">Review system activity and exports.</p>
+          <a href="{% url 'auditlog_list' %}" class="btn btn-outline-primary">View Audit Logs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

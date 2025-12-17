@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0" style="color:#69359c;">Announcements</h2>
+            <a href="{% url 'announcement_add' %}" class="btn btn-primary">Add Announcement</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Audience</th>
+                        <th>Published</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for announcement in object_list %}
+                    <tr>
+                        <td>{{ announcement.title }}</td>
+                        <td>{{ announcement.get_audience_display }}</td>
+                        <td>{{ announcement.is_published }}</td>
+                        <td>{{ announcement.created_at }}</td>
+                        <td>
+                            <a href="{% url 'announcement_edit' announcement.pk %}" class="btn btn-sm btn-outline-warning me-1">Edit</a>
+                            <a href="{% url 'announcement_delete' announcement.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
