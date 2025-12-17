@@ -1,4 +1,0 @@
-- [x] Project scaffolded for Django multi-school comms platform as specified.
-- [ ] Complete CRUD views, forms, and templates for all models.
-- [ ] Implement authentication, role-based access, and notifications.
-- [ ] Add sample data and finalize README.
