@@ -1,0 +1,22 @@
+# Django
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+staticfiles/
+.env
+*.log
+myvenv/
+venv/
+.env.*
+.DS_Store
+*.sqlite3
+*.pyo
+*.pyd
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp
+# Ignore GitHub config
+.github/
